@@ -1,15 +1,16 @@
 README.md
+/**/nvim-pack-lock.json
 
 {{ if eq .chezmoi.os "linux" }}
 AppData/
-.config/nvim/
-AppData/**/*
+AppData/**
 {{ end }}
 
 {{ if eq .chezmoi.os "windows" }}
 .config/*
-!.cocnig/opencode/
-!.config/opencode/tui.json
+!.config/opencode/
+.config/opencode/*
+!.config/opencode/cli.json
+
 !.config/wezterm/
-!.config/wezterm/*
 {{ end }}

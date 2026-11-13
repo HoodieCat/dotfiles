@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "tokyonight"
+  },
+  "keybinds": {
+		"session.tab.previous":"<leader>[",
+    "session.line.up": "ctrl+alt+p",
+    "session.line.down": "ctrl+alt+n",
+    "session.message.next": "<leader>j",
+    "session.message.previous": "<leader>k",
+		"session.tab.next":"<leader>]"
+  },
+  "diffs": {
+    "wrap": "word"
+  },
+  "session": {
+    "sidebar": "hide",
+    "scrollbar": false,
+    "thinking": "show"
+  },
+  "animations": true
+}

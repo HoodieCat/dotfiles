@@ -33,3 +33,6 @@ vim.opt.fillchars = { eob =' '}
 vim.opt.shortmess:append{ W= true, I = true }
 o.inccommand = 'split'
 o.confirm = true
+--nvim-0.12  ui2
+require('vim._core.ui2').enable({enable= true})
+

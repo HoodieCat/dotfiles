@@ -8,7 +8,11 @@ config.font = wezterm.font{
 	weight = 'Bold',
 }
 config.audible_bell = "Disabled"
+config.colors = {
+	split = "#f5c2e7"
+}
 config.font_size = 18
+-- config.window_decorations = 'RESIZE'
 config.window_decorations = 'RESIZE'
 config.color_scheme = 'Catppuccin Mocha'
 config.default_cursor_style = 'BlinkingBlock'
@@ -24,12 +28,15 @@ end
 local act = wezterm.action
 config.leader = { key = ';', mods = 'CTRL', timeout_milliseconds = 1000 }
 config.keys = {
+  { key = 'Enter', mods = 'SHIFT', action = act.SendKey ({
+		key = 'j',
+		mods = 'CTRL'
+	}) },
   { key = 'b', mods = 'LEADER', action = act.SplitHorizontal({ args = { 'btop' } }) },
   { key = 'D', mods = 'LEADER', action = act.ShowDebugOverlay },
   { key = 'p', mods = 'LEADER', action = act.ActivateCopyMode },
   { key = 't', mods = 'CTRL|ALT', action = act.SpawnTab('DefaultDomain') },
   { key = 't', mods = 'LEADER', action = act.SpawnTab('CurrentPaneDomain') },
-  { key = 'x', mods = 'LEADER', action = act.CloseCurrentPane({ confirm = false }) },
 	{ key = 'f', mods = 'LEADER', action = act.ToggleFullScreen },
   --if directly close lase pane on last tab , collapse on Windows OS
   {
@@ -55,6 +62,7 @@ config.keys = {
   { key = 'k', mods = 'LEADER', action = act.ActivatePaneDirection('Up') },
   { key = 'j', mods = 'LEADER', action = act.ActivatePaneDirection('Down') },
   { key = ';', mods = 'LEADER', action = act.ActivatePaneDirection('Next') },
+  { key = 'z', mods = 'LEADER', action = act.TogglePaneZoomState },
   {
     key = 'r',
     mods = 'LEADER',
@@ -80,9 +88,10 @@ config.launch_menu = {
   { label = 'pwsh', args = { 'pwsh', '-Nologo' } },
 }
 require('tabs')(wezterm, config)
-require('appearance')(wezterm, config)
+-- require('appearance')(wezterm, config)
 require('window')(wezterm, config)
 require('mux')(wezterm, config)
+-- require('action')(wezterm, config)
 local io = require('io')
 local os = require('os')
 
@@ -126,3 +135,4 @@ end)
   }
 
 return config
+

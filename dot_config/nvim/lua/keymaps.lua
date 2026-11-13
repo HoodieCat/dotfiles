@@ -1,4 +1,7 @@
-local opts = { noremap = true, silent = true }
+local function opts(set)
+	return vim.tbl_deep_extend("force", { noremap = true, silent = true} , set or {})
+end
+
 local map = vim.keymap.set
 
 -- diagnostic config : jump to next/previous displaying diagnostic in a floating window
@@ -19,24 +22,25 @@ vim.diagnostic.config({
 		end,
 	}
 })
-map('n','<leader>dq', vim.diagnostic.setloclist, { desc = '[D]iagnositc [L]ocally'})
-map('n','<leader>dt', function() 
-	vim.diagnostic.enable( not vim.diagnostic.is_enable())
-end, {desc= "[D]iagnostic [T]oggle"})
-map('t','<Esc><Esc>','<C-\\><C-n>', opts)
-map('n', 'j', 'gj', opts)
-map('n', 'k', 'gk', opts)
-map('n','<ESC>','<cmd>nohls<CR>', opts)
-map({'n','i','v'},'<C-s>','<Cmd>write<CR>', opts)
-map('n','<leader>bd','<cmd>bdelete<CR>', opts)
+map('n','<leader>dp', function() vim.diagnostic.jump{ count = -1} end, opts{ desc = 'diagnostic previous'})
+map('n','<leader>dn', function() vim.diagnostic.jump{ count = 1} end,  opts{ desc = 'diagnostic next'})
+map('n','<leader>dq', vim.diagnostic.setloclist, opts{ desc = 'diagnositc locally'})
+map('n','<leader>dt', function() vim.diagnostic.enable( not vim.diagnostic.enabled) end, opts{ desc = "diagnostic toggle"})
+
+map('t','<Esc><Esc>','<C-\\><C-n>', opts())
+map('n','<ESC>','<cmd>nohls<CR>', opts())
+map('n', 'j', 'gj', opts())
+map('n', 'k', 'gk', opts())
+map({'n','i','v'},'<C-s>','<Cmd>write<CR>', opts())
+map('n','<leader>bd','<cmd>bdelete<CR>', opts())
 
 --resize
-map('n','<C-k>','<C-w><C-+>', opts)
+map('n','<C-k>','<C-w><C-+>', opts())
 map('n','<C-j>', function()
 	if vim.fn.winnr('$') ~=1 and vim.fn.winheight(0) < (vim.o.lines -3) then
 		vim.cmd('resize'..'-'..vim.v.count1)
 	end
-end,opts)
+end,opts())
 
 map('n', '<c-l>', '<C-w><C->>', { desc = 'Increase width' })
 map('n', '<c-h>', '<c-w><c-<>', { desc = 'Decrease width' })
@@ -45,14 +49,14 @@ map('n', '<c-h>', '<c-w><c-<>', { desc = 'Decrease width' })
 map('n', '[t', ':tabprevious<CR>', { desc = '[T]ab previous' })
 map('n', ']t', ':tabNext<CR>', { desc = '[T]ab previous' })
 map('n', '<leader>tn', ':tabnew<CR>', { desc = '[T]ab New' })
-map('n', '<leader>tt', ':tabclose<CR>', { desc = '[T]ab [t]oggle' })
+map('n', '<leader>tc', ':tabclose<CR>', { desc = '[T]ab [t]oggle' })
 
 --utilities
 map('n', '<leader>m',function()
 	if pcall(require,'mason') then
 		vim.cmd('Mason')
 	end
-end, opts)
+end, opts())
 
 --copy current buffer name with full path and name using 'cc'
 map('n', 'cc', function()
@@ -60,25 +64,28 @@ map('n', 'cc', function()
 	if file_name then
 		vim.fn.setreg('+', file_name)
 	end
-end, opts )
+end, opts())
 
+-- cp copy path / cf  copy file
 map('n', 'cp', function()
 	local file_name = vim.fn.expand('%:p:h')
 	if file_name then
 		vim.fn.setreg('+', file_name)
 	end
-end, opts )
+end, opts())
 
-
--- flash integration
-map('n','r', function()
-	if pcall(require,'flash') then
-		flash.remote()
+map('n', 'cf', function()
+	local file_name = vim.fn.expand('%:p')
+	if file_name then
+		vim.fn.setreg('+', file_name)
 	end
-end, opts)
+end, opts())
 
-map({'o','n','x'},'S', function()
-	if pcall(require,'flash') then
-		require('flash').remote()
-	end
-end, opts)
+
+-- fold
+map('n', '<leader>ft','za', {desc = "[F]old [T]oggle "})
+map('n', '<leader>fc','zC', {desc = "[F]old [C]lose recursively"})
+map('n', '<leader>fo','zO', {desc = "[F]old [O]pen resursively" })
+map('n', '<leader>fa','zR', {desc = "[F]old open all recursively" })
+map('n', '<leader>fr','zM', {desc = "[F]old All recursively" })
+map('n', '<leader>rr',':restart<cr>', { desc = 'restart nvim' })

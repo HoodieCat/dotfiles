@@ -43,3 +43,16 @@ aucmd('PackChanged', {
 		end
 	end}
 )
+
+aucmd('FileType', {
+	desc = "no line number when markdown edited",
+	pattern = "markdown",
+	callback = function(args)
+		if vim.o.relativenumber then
+			vim.o.relativenumber = false
+		end
+		if vim.o.number then
+			vim.o.number = false
+		end
+	end
+})

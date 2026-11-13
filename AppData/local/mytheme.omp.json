@@ -30,12 +30,14 @@
       "alignment": "left",
       "segments": [
         {
-          "template": " {{ .Path }} ",
+					"template": " {{ .Path }}",
           "foreground": "p:blue",
           "type": "path",
           "style": "plain",
 					"options": {
-						"style": "folder"
+						"style": "agnoster_short",
+						"max_depth": 2,
+						"folder_icon": ".."
 					}
         },
         {

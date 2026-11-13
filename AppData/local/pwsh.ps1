@@ -14,7 +14,7 @@ Set-Alias lg lazygit
 Set-Alias vi nvim
 Set-Alias omp oh-my-posh
 function ll { eza -a }
-Set-Alias ls eza
+
 
 if(Test-Path alias:pwd) {Remove-Item alias:pwd}
 function pwd {
@@ -42,35 +42,35 @@ function gst{
 
 # fzf wrapper
 Set-PSReadlineKeyHandler -Key 'Ctrl+t' -ScriptBlock {
-	$command = 'fd -tf -I --hidden  --exclude .cache --exclude node_modules --exclude .git --exclude .vscode 2>$null | fzf --tiebreak=length --border --preview "bat -n --color=always {}" '
-		try{
-			$result = Invoke-Expression $command
-				if($result){
-					if($result -match " ") { $result = '"' + $result + '"'}
-					[Microsoft.Powershell.PSConsoleReadLine]::Insert($result)
-				}
+	$result = fzf -m --walker=file,hidden,follow `
+		--walker-skip '.git,.cache,node_modules,.vscode,.local,.config,Library' `
+		--tiebreak=length --border `
+		--preview 'bat -n --color=always {}' `
+		--bind 'ctrl-h:backward-delete-char'
+		if($result){
+			if($result -match " ") { $result = '"' + $result + '"'}
+			[Microsoft.Powershell.PSConsoleReadLine]::Insert($result)
 		}
-	catch {}
 }
 
 Set-PSReadLineKeyHandler -Key 'Alt+c' -ScriptBlock {
-	$command = 'fd -td -tl --hidden --exclude .git --exclude node_modules --no-ignore --exclude undo --exclude swap 2>$null | fzf --scheme=PATH --border --preview "tre {}" '
-		try{
-			$result = Invoke-Expression $command
-				if ($result){
-					if($result -match " ") { $result = '"'+$result+'"'}
-					[Microsoft.Powershell.PSConsoleReadLine]::DeleteLine()
-						[Microsoft.Powershell.PSConsoleReadLine]::Insert("cd $result")
-							[Microsoft.Powershell.PSConsoleReadLine]::AcceptLine()
-				}
+	$result = fzf -m --walker=dir,hidden,follow `
+		--walker-skip '.git,node_modules,undo,swap,.cache,.local,Library' `
+		--scheme=PATH --border `
+		--preview 'tre {}' `
+		--bind 'ctrl-h:backward-delete-char'
+		if ($result){
+			if($result -match " ") { $result = '"'+$result+'"'}
+			[Microsoft.Powershell.PSConsoleReadLine]::DeleteLine()
+				[Microsoft.Powershell.PSConsoleReadLine]::Insert("cd $result")
+					[Microsoft.Powershell.PSConsoleReadLine]::AcceptLine()
 		}
-	catch {}
 }
 
 Set-PSReadLineKeyHandler -Key 'Ctrl+r' -ScriptBlock {
 	$initQuery = [Microsoft.Powershell.PSConsoleReadLine]::InputLine
 		$historyPath = (Get-PSReadLineOption).HistorySavePath
-		$command = "Get-Content '$historyPath' -ErrorAction SilentlyContinue | Select-Object -Unique | fzf --no-sort --tac --prompt='History>' --scheme=history --query '$initQuery' "
+		$command = "Get-Content '$historyPath' -ErrorAction SilentlyContinue | Select-Object -Unique | fzf --no-sort --tac --prompt='History>' --scheme=history --query '$initQuery'		--bind 'ctrl-h:backward-delete-char' "
 		try{
 			$result = Invoke-Expression $command
 				if($result){
