@@ -81,6 +81,9 @@ map('n', 'cf', function()
 	end
 end, opts())
 
+--oil.nvim
+vim.keymap.set("n","-","<cmd>Oil<CR>",{ desc = "Open partent directory"})
+vim.keymap.set("n","<leader>e","<cmd>Oil .<CR>",{ desc = "Open file explorer"})
 
 -- fold
 map('n', '<leader>ft','za', {desc = "[F]old [T]oggle "})
@@ -89,3 +92,9 @@ map('n', '<leader>fo','zO', {desc = "[F]old [O]pen resursively" })
 map('n', '<leader>fa','zR', {desc = "[F]old open all recursively" })
 map('n', '<leader>fr','zM', {desc = "[F]old All recursively" })
 map('n', '<leader>rr',':restart<cr>', { desc = 'restart nvim' })
+
+--flah.nvim
+map({"n","x","o"}, "s", function() require("flash").jump() end, { desc = "Flash" } )
+map({"n","x","o"}, "S", function() require("flash").treesitter() end, { desc = "Flash Treesitter" })
+map("o", "r", function() require("flash").remote() end, { desc = "flash remote" })
+map("c","<C-z>", function() require("flash").toggle() end, { desc = "Toggle flash search" })

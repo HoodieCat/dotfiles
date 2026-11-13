@@ -29,21 +29,6 @@ aucmd('BufWritePre', {
 end
 })
 
--- hooks for vim.pack
-aucmd('PackChanged', {
-	desc = "Hooks event on plugin init/change",
-	callback = function(ev)
-		local name,kind = ev.data.spec.name, ev.data.kind
-		-- if name == 'markdown-preview.nvim' and ( kind =='install') then
-			print("plugin"..ev.data.spec.name.."installed","kind =" .. ev.data.kind)
-			if vim.fn.has('win32') then
-				vim.system({"pwsh", "-NoProfile", "-Command", "yarn install"}, { cwd= ev.data.path .."/app"})
-			else 
-				vim.system("yarn", "install", { cwd = ev.data.path .. "/app" })
-		end
-	end}
-)
-
 aucmd('FileType', {
 	desc = "no line number when markdown edited",
 	pattern = "markdown",
@@ -54,5 +39,22 @@ aucmd('FileType', {
 		if vim.o.number then
 			vim.o.number = false
 		end
+	end
+})
+
+aucmd('FileType',{
+	pattern = "help",
+	callback = function(args)
+		vim.b[args.buf].miniindentscope_disable = true
+	end
+})
+ 
+vim.api.nvim_create_autocmd("FileType",
+{
+	pattern = { "markdown"},
+	callback = function(args)
+		print('md loaded')
+		require("render-markdown").setup{}
+		vim.keymap.set("n","<leader>mt", require("render-markdown").toggle, { buffer = args.buf, desc = "markdown preview toggle"})
 	end
 })

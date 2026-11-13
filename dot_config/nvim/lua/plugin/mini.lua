@@ -7,25 +7,6 @@
 	require('mini.surround').setup{}
 	require('mini.pairs').setup{}
 	require('mini.tabline').setup{
-		format = function(buf_id,label)
-			local name = vim.api.nvim_buf_get_name(buf_id)
-			if name == "" then
-				return MiniTable.default_format(buf_id,label)
-			end
-			local filename = vim.fn.fnamemodify(name,":t")
-			local parent = vim.fn.fnamemodify(name,":h")
-			local dirs = vim.split(parent,"[/\\]",{ trimempty = true})
-			if #dirs >2 then
-				local path = vim.list_slice(
-					dirs,
-					#dirs-1,
-					#dirs
-				)
-				table.insert(path,filename)
-				return " ../" .. table.concat(path,"/") .. " "
-			end
-			return MiniTable.default_format(buf_id,label)
-		end
 	}
 	require('mini.icons').setup{
 	}

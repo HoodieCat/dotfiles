@@ -1,7 +1,6 @@
--- check if parser exists
+require("nvim-treesitter").install{ "markdown", "python", "javascript", "c", "cpp", "lua"}
 local function treesitter_attach(bufnr, arg)
 end
-
 vim.api.nvim_create_autocmd("FileType",{
 	pattern = {"lua", "c", "cpp", "python"},
 	callback = function(args)
