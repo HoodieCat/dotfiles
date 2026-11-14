@@ -1,10 +1,15 @@
-require("aerial").setup({
-	layout = {
-		default_direction = "prefer_left",
+require('lualine').setup{
+	options ={
+		theme = 'catppuccin-mocha',
 	},
-	on_attach = function(bufnr)
-		vim.keymap.set('n', '<leader>a', "<cmd>AerialToggle<CR>")
-		vim.keymap.set('n', '<M-p>', "<cmd>AerialPrev<CR>")
-		vim.keymap.set('n', '<M-n>', "<cmd>AerialNext<CR>")
-end})
-
+	sections = {
+		lualine_c = {},
+		lualine_y = {}
+	},
+	extensions = {
+		"aerial",
+		"fzf",
+		"toggleterm",
+		"oil",
+	}
+}

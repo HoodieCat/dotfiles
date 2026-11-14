@@ -25,7 +25,7 @@ vim.diagnostic.config({
 map('n','<leader>dp', function() vim.diagnostic.jump{ count = -1} end, opts{ desc = 'diagnostic previous'})
 map('n','<leader>dn', function() vim.diagnostic.jump{ count = 1} end,  opts{ desc = 'diagnostic next'})
 map('n','<leader>dq', vim.diagnostic.setloclist, opts{ desc = 'diagnositc locally'})
-map('n','<leader>dt', function() vim.diagnostic.enable( not vim.diagnostic.enabled) end, opts{ desc = "diagnostic toggle"})
+map('n','<leader>dt', function() vim.diagnostic.enable( not vim.diagnostic.is_enabled()) end, opts{ desc = "diagnostic toggle"})
 
 map('t','<Esc><Esc>','<C-\\><C-n>', opts())
 map('n','<ESC>','<cmd>nohls<CR>', opts())

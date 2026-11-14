@@ -11,15 +11,28 @@ vim.pack.add {
 	{ src = gh"ibhagwan/fzf-lua"},
 	{ src = gh"nvim-lualine/lualine.nvim"},
 	{ src = gh"stevearc/oil.nvim"},
-	{ src = gh"lewis6991/gitsigns.nvim"}
+	{ src = gh"lewis6991/gitsigns.nvim"},
+	{ src = gh"j-hui/fidget.nvim"},
+	{ src = gh"neovim/nvim-lspconfig"},
+	{ src = gh"mason-org/mason.nvim"},
+	{ src = gh"mason-org/mason-lspconfig.nvim"},
+	{ src = gh"folke/lazydev.nvim"},
+	{ src = gh"DrKJeff16/wezterm-types"},
+	{ src = gh"rafamadriz/friendly-snippets"},
+	{ src = gh"saghen/blink.cmp", version = vim.version.range"1.*" },
 }
 
+require("colorizer").setup{}
+require('oil').setup{}
+require('fidget').setup{}
 require("plugin.catppuccin")
 require('plugin.aerial')
-require("colorizer").setup()
 require('plugin.treesitter')
 require('plugin.fzf')
 require('plugin.mini')
 require('plugin.lualine')
-require('oil').setup()
 require('plugin.gitsigns')
+require('plugin.blink')
+require('plugin.lsp')
+require('plugin.lazydev')
+require('plugin.blink')

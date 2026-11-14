@@ -8,6 +8,13 @@ require('fzf-lua').setup(
 				["--ansi"] = false,
 			}
 		},
+		keymap = {
+			builtin = {
+				true,
+				["<C-u>"] = "preview-page-up",
+				["<C-d>"] = "preview-page-down",
+			},
+		},
 	}
 )
 --keymap
