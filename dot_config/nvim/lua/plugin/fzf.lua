@@ -28,6 +28,7 @@ vim.keymap.set("n","<leader>sc", fzf.command_history, { desc = "search commands 
 vim.keymap.set("n","<leader>sj", fzf.jumps, { desc = "search jumps"} )
 vim.keymap.set("n","<leader>s.", fzf.oldfiles, { desc = "search oldfiles"} )
 vim.keymap.set("n","<leader>sb", fzf.grep_curbuf, { desc = "search oldfiles"} )
+vim.keymap.set("n","<leader>sk", fzf.keymaps, { desc = "search keymaps"} )
 
 --lsp related
 vim.keymap.set("n","<leader>gr",  fzf.lsp_references, { desc = "[lsp] go references"} )

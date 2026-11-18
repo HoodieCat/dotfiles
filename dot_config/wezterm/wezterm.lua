@@ -44,12 +44,14 @@ config.keys = {
     mods = 'LEADER',
     action = wezterm.action_callback(function(win, pane)
       local tab = pane:tab()
-      local panes = tab:panes()
-      if #panes == 1 then
-        win:perform_action(act.CloseCurrentTab({ confirm = true }), pane)
-      else
-        win:perform_action(act.CloseCurrentPane({ confirm = true }), pane)
-      end
+			if tab then
+				local panes = tab:panes()
+				if #panes == 1 then
+					win:perform_action(act.CloseCurrentTab({ confirm = true }), pane)
+				else
+					win:perform_action(act.CloseCurrentPane({ confirm = true }), pane)
+				end
+			end
     end),
   },
   { key = 'w', mods = 'CTRL|ALT', action = act.CloseCurrentTab({ confirm = true }) },
@@ -126,13 +128,13 @@ wezterm.on('trigger-vim-with-scrollback', function(window, pane)
   os.remove(name)
 end)
 
-  keys = {
-    {
-      key = 'E',
-      mods = 'CTRL',
-      action = act.EmitEvent('trigger-vim-with-scrollback'),
-    },
-  }
+keys = {
+	{
+		key = 'E',
+		mods = 'CTRL',
+		action = act.EmitEvent('trigger-vim-with-scrollback'),
+	},
+}
 
 return config
 

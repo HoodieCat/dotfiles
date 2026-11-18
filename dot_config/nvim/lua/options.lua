@@ -4,12 +4,12 @@ vim.g.maplocalleader = ' '
 local o = vim.o
 o.number = true
 o.relativenumber = true
-o.numberwidth=2
+o.numberwidth = 2
 o.wrap = false
 o.breakindent = true
 o.undofile = true
 o.undolevels = 10000
-o.mouse = a
+o.mouse = 'a'
 o.ignorecase = true
 o.smartcase = true
 o.signcolumn = 'yes'
@@ -26,13 +26,10 @@ o.shiftwidth = 2
 o.tabstop = 2
 o.softtabstop = 2
 o.termguicolors = true
-vim.opt.iskeyword:append({'-'})
+vim.opt.iskeyword:append({ '-' })
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
-vim.opt.clipboard:append {"unnamedplus"}
-vim.opt.fillchars = { eob =' '}
-vim.opt.shortmess:append{ W= true, I = true }
+vim.opt.clipboard:append({ 'unnamedplus' })
+vim.opt.fillchars = { eob = ' ' }
+vim.opt.shortmess:append({ W = true, I = true })
 o.inccommand = 'split'
 o.confirm = true
---nvim-0.12  ui2
-require('vim._core.ui2').enable({enable= true})
-
