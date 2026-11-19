@@ -29,10 +29,13 @@ vim.pack.add({
   { src = gh('MunifTanjim/nui.nvim') },
   { src = gh('folke/noice.nvim') },
   { src = gh('rcarriga/nvim-notify') },
+  { src = gh('keaising/im-select.nvim') },
 })
 
 require('colorizer').setup({})
-require('oil').setup({})
+require('oil').setup({
+  default_file_explorer = true,
+})
 require('fidget').setup({})
 require('plugin.catppuccin')
 require('plugin.aerial')
@@ -48,12 +51,10 @@ require('plugin.blink')
 require('plugin.navic')
 require('plugin.conform')
 require('plugin.noice')
-
---simple config
-require('flash').setup({
-  modes = {
-    search = {
-      enabled = true,
-    },
-  },
+require('im_select').setup({})
+require('flash').setup({})
+require('notify').setup({
+  stages = 'no_animation',
+  merge_duplicates = true,
 })
+require('plugin/toggleterm')

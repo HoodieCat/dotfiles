@@ -39,6 +39,7 @@ map('n', 'j', 'gj', opts())
 map('n', 'k', 'gk', opts())
 map({ 'n', 'i', 'v' }, '<C-s>', '<Cmd>write<CR>', opts())
 map('n', '<leader>bd', '<cmd>bdelete<CR>', opts())
+map('n', '<leader>rr', ':restart<cr>', { desc = 'restart nvim' })
 
 --resize
 map('n', '<C-k>', '<C-w><C-+>', opts())
@@ -88,8 +89,10 @@ map('n', 'cf', function()
 end, opts())
 
 --oil.nvim
-vim.keymap.set('n', '-', '<cmd>Oil<CR>', { desc = 'Open partent directory' })
-vim.keymap.set('n', '<leader>e', '<cmd>Oil .<CR>', { desc = 'Open file explorer' })
+vim.keymap.set('n', '_', function()
+  local preview_opts = { vertical = true }
+  require('oil').open(nil, { preview = preview_opts, vertical = true })
+end, { desc = 'Open cwd explorer right split' })
 
 -- fold
 map('n', '<leader>ft', 'za', { desc = '[F]old [T]oggle ' })
@@ -97,7 +100,6 @@ map('n', '<leader>fc', 'zC', { desc = '[F]old [C]lose recursively' })
 map('n', '<leader>fo', 'zO', { desc = '[F]old [O]pen resursively' })
 map('n', '<leader>fa', 'zR', { desc = '[F]old open all recursively' })
 map('n', '<leader>fr', 'zM', { desc = '[F]old All recursively' })
-map('n', '<leader>rr', ':restart<cr>', { desc = 'restart nvim' })
 
 --flah.nvim
 map({ 'n', 'x', 'o' }, 's', function()
@@ -117,6 +119,7 @@ end, { desc = 'Toggle flash search' })
 map({ 'n', 'v' }, '<leader>f', function()
   require('conform').format()({ async = true })
 end, { desc = 'style conform' })
+map('n', '<leader>ci', '<cmd>ComformInfo<CR>', { desc = 'conform error information' })
 
 --lsp-related
 map('n', '<C-u>', function()
@@ -129,6 +132,9 @@ map('n', '<C-d>', function()
     return '<C-d>'
   end
 end, { expr = true, silent = true, desc = 'lsp hover scroll down' })
-map('i', '<C-b>', function()
+map({ 'i', 'n' }, '<C-b>', function()
   vim.lsp.buf.signature_help({ border = 'rounded' })
 end, { desc = 'signature help' })
+map({ 'n', 't' }, '<C-\\>', function()
+  vim.cmd(vim.v.count1 .. 'ToggleTerm')
+end, { desc = 'toggle term' })

@@ -7,6 +7,8 @@ require('mini.indentscope').setup({
 require('mini.pairs').setup({})
 require('mini.tabline').setup({})
 require('mini.icons').setup({})
+
+--catppuccin-like tabline colorsheme
 local function set_tabline_hl()
   --mini.tabline using catppuccin-mocha colorscheme
   local hl = vim.api.nvim_set_hl

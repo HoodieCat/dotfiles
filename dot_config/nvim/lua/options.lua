@@ -33,3 +33,6 @@ vim.opt.fillchars = { eob = ' ' }
 vim.opt.shortmess:append({ W = true, I = true })
 o.inccommand = 'split'
 o.confirm = true
+o.winborder = 'rounded'
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1

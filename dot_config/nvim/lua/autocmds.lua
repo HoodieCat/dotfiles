@@ -40,7 +40,7 @@ aucmd('FileType', {
 })
 
 aucmd('FileType', {
-  pattern = { 'help', 'aerial', 'pager' },
+  pattern = { 'help', 'aerial', 'pager', 'toggleterm' },
   callback = function(args)
     vim.b[args.buf].miniindentscope_disable = true
   end,
