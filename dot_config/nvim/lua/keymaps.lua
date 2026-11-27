@@ -39,7 +39,7 @@ map('n', 'j', 'gj', opts())
 map('n', 'k', 'gk', opts())
 map({ 'n', 'i', 'v' }, '<C-s>', '<Cmd>write<CR>', opts())
 map('n', '<leader>bd', '<cmd>bdelete<CR>', opts())
-map('n', '<leader>rr', ':restart<cr>', { desc = 'restart nvim' })
+map('n', '<leader>rr', ':restart<CR>', { desc = 'restart nvim' })
 
 --resize
 map('n', '<C-k>', '<C-w><C-+>', opts())
@@ -88,12 +88,6 @@ map('n', 'cf', function()
   end
 end, opts())
 
---oil.nvim
-vim.keymap.set('n', '_', function()
-  local preview_opts = { vertical = true }
-  require('oil').open(nil, { preview = preview_opts, vertical = true })
-end, { desc = 'Open cwd explorer right split' })
-
 -- fold
 map('n', '<leader>ft', 'za', { desc = '[F]old [T]oggle ' })
 map('n', '<leader>fc', 'zC', { desc = '[F]old [C]lose recursively' })
@@ -138,3 +132,10 @@ end, { desc = 'signature help' })
 map({ 'n', 't' }, '<C-\\>', function()
   vim.cmd(vim.v.count1 .. 'ToggleTerm')
 end, { desc = 'toggle term' })
+
+--oil
+map('n', '<leader>e', function()
+  vim.cmd('topleft vsplit')
+  vim.cmd('Oil')
+end, { desc = 'Oil split open' })
+map('n', '_', '<cmd>Oil<CR>', { desc = 'Oil buffer' })

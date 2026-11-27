@@ -9,6 +9,15 @@ require('blink.cmp').setup({
     nerd_font_variant = 'mono',
   },
   completion = {
+    menu = {
+      draw = {
+        columns = {
+          { 'kind_icon' },
+          { 'label', 'label_description', gap = 1 },
+          { 'source_name' },
+        },
+      },
+    },
     documentation = {
       auto_show = false,
       window = {

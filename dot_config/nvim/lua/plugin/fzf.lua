@@ -14,6 +14,12 @@ require('fzf-lua').setup({
       ['<C-d>'] = 'preview-page-down',
     },
   },
+  actions = {
+    files = {
+      true,
+      ['ctrl-i'] = require('fzf-lua').actions.toggle_hidden,
+    },
+  },
 })
 --keymap
 local fzf = require('fzf-lua')
@@ -31,7 +37,19 @@ vim.keymap.set('n', '<leader>sb', fzf.grep_curbuf, { desc = 'search oldfiles' })
 vim.keymap.set('n', '<leader>sk', fzf.keymaps, { desc = 'search keymaps' })
 
 --lsp related
-vim.keymap.set('n', '<leader>gr', fzf.lsp_references, { desc = '[lsp] go references' })
-vim.keymap.set('n', '<leader>gd', fzf.lsp_definitions, { desc = '[lsp] go definitions:' })
+--lsp supported
+function lsp_support()
+	if vim.lsp.get_clients({bufnr = 0}) then
+	return true
+	end
+	return false
+end
+vim.keymap.set('n', 'gr', function()
+	if lsp_support() then 
+		fzf.lsp_references()
+	end
+	return 'gd'
+end , { desc = '[lsp] go references' })
+vim.keymap.set('n', 'gd', fzf.lsp_definitions, { desc = '[lsp] go definitions:' })
 vim.keymap.set('n', '<leader>gs', fzf.lsp_workspace_symbols, { desc = '[lsp] go symbols' })
 vim.keymap.set('n', '<leader>ga', fzf.lsp_code_actions, { desc = '[lsp] go code actions' })

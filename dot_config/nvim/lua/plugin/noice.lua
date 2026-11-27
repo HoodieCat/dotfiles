@@ -13,7 +13,7 @@ require('noice').setup({
   },
   views = {
     notify = {
-      timeout = 1000,
+      timeout = 3000,
       stages = 'no_animation',
     },
   },

@@ -4,12 +4,14 @@
     "name": "tokyonight"
   },
   "keybinds": {
-		"session.tab.previous":"<leader>[",
+    "leader": "ctrl+g",
+		"session.first": "home,alt+home",
     "session.line.up": "ctrl+alt+p",
     "session.line.down": "ctrl+alt+n",
-    "session.message.next": "<leader>j",
-    "session.message.previous": "<leader>k",
-		"session.tab.next":"<leader>]"
+    "session.message.user.next": "<leader>j",
+    "session.message.user.previous": "<leader>k",
+    "session.tab.next": "<leader>]",
+    "session.tab.previous": "<leader>["
   },
   "diffs": {
     "wrap": "word"

@@ -21,25 +21,6 @@ aucmd('BufReadPost', {
 })
 
 aucmd('FileType', {
-  pattern = 'markdown',
-  callback = function(args)
-    if vim.o.relativenumber then
-      vim.o.relativenumber = false
-    end
-    if vim.o.number then
-      vim.o.number = false
-    end
-    require('render-markdown').setup({})
-    vim.keymap.set(
-      'n',
-      '<leader>mt',
-      require('render-markdown').toggle,
-      { buffer = args.buf, desc = 'markdown preview toggle' }
-    )
-  end,
-})
-
-aucmd('FileType', {
   pattern = { 'help', 'aerial', 'pager', 'toggleterm' },
   callback = function(args)
     vim.b[args.buf].miniindentscope_disable = true
