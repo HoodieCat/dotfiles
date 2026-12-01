@@ -1,10 +1,13 @@
 require('catppuccin').setup({
   integrations = {
     flavour = 'mocha',
-    -- aerial = true,
+    aerial = true,
     navic = {
       enabled = true,
       custom_bg = 'NONE',
+    },
+    blink_cmp = {
+      style = 'bordered',
     },
   },
 })
