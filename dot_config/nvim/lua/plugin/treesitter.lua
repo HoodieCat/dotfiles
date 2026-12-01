@@ -12,6 +12,8 @@ local parsers = {
   'luadoc',
   'latex',
   'html',
+	'toml',
+	'json',
   'yaml',
 }
 --attach indent/fold method when ts parse detected

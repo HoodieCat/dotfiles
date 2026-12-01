@@ -59,7 +59,6 @@ require('plugin.imselect')
 require('flash').setup({})
 require('notify').setup({
   stages = 'no_animation',
-  merge_duplicates = false,
 })
 require('plugin/toggleterm')
 require('plugin/markdownrender')

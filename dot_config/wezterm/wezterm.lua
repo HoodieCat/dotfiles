@@ -1,6 +1,5 @@
 local wezterm = require('wezterm')
 local config = wezterm.config_builder()
-
 --appearance
 config.font = wezterm.font({
   family = 'Agave Nerd Font',
@@ -44,8 +43,8 @@ config.keys = {
   { key = 'j', mods = 'LEADER', action = act.ActivatePaneDirection('Down') },
   { key = 'z', mods = 'CTRL|ALT', action = act.TogglePaneZoomState },
   { key = 'r', mods = 'CTRL|ALT', action = act.RotatePanes('Clockwise') },
-  { key = 'w', mods = 'CTRL|ALT', action = act.CloseCurrentTab({ confirm = true }) },
-  { key = 't', mods = 'CTRL|ALT', action = act.SpawnTab('DefaultDomain') },
+  -- { key = 'w', mods = 'CTRL|ALT', action = act.CloseCurrentTab({ confirm = true }) },
+  { key = 't', mods = 'CTRL|ALT', action = act.SpawnTab({ DomainName = 'wsl:archlinux' }) },
   {
     key = 'r',
     mods = 'LEADER',

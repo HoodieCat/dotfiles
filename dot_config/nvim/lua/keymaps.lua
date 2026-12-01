@@ -4,14 +4,11 @@ end
 
 local map = vim.keymap.set
 
--- diagnostic config : jump to next/previous displaying diagnostic in a floating window
 vim.diagnostic.config({
-  update_in_insert = false,
   severity_sort = true,
   float = { border = 'rounded', source = 'if_many' },
   underline = { severity = { min = vim.diagnostic.severity.WARN } },
   virtual_text = true,
-  virtual_lines = false,
   jump = {
     on_jump = function(_, bufnr)
       vim.diagnostic.open_float({
@@ -39,7 +36,9 @@ map('n', 'j', 'gj', opts())
 map('n', 'k', 'gk', opts())
 map({ 'n', 'i', 'v' }, '<C-s>', '<Cmd>write<CR>', opts())
 map('n', '<leader>bd', '<cmd>bdelete<CR>', opts())
-map('n', '<leader>rr', ':restart<CR>', { desc = 'restart nvim' })
+map('n', '<leader>rr', ':restart<CR>', opts({ desc = 'restart nvim' }))
+map('n', 'H', '^', opts())
+map('n', 'L', '$', opts())
 
 --resize
 map('n', '<C-k>', '<C-w><C-+>', opts())
@@ -62,14 +61,6 @@ map('n', '<leader>tc', ':tabclose<CR>', { desc = '[T]ab [t]oggle' })
 map('n', '<leader>m', function()
   if pcall(require, 'mason') then
     vim.cmd('Mason')
-  end
-end, opts())
-
---copy current buffer name with full path and name using 'cc'
-map('n', 'cc', function()
-  local file_name = vim.fn.expand('%:p')
-  if file_name then
-    vim.fn.setreg('+', file_name)
   end
 end, opts())
 

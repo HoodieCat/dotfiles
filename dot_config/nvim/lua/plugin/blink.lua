@@ -1,7 +1,7 @@
 require('blink.cmp').setup({
   keymap = {
     preset = 'default',
-    ['<C-e>'] = { 'show', 'show_documentation', 'hide_documentation' },
+    ['<C-b>'] = { 'show', 'show_documentation', 'hide_documentation' },
     ['<C-u>'] = { 'scroll_documentation_up', 'fallback' },
     ['<C-d>'] = { 'scroll_documentation_down', 'fallback' },
   },
@@ -19,7 +19,7 @@ require('blink.cmp').setup({
       },
     },
     documentation = {
-      auto_show = false,
+      auto_show = true,
       window = {
         border = 'rounded',
       },

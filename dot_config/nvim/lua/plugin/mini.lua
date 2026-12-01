@@ -5,7 +5,6 @@ require('mini.indentscope').setup({
   },
 })
 require('mini.pairs').setup({})
-require('mini.tabline').setup({})
 require('mini.icons').setup({})
 
 --catppuccin-like tabline colorsheme

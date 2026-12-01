@@ -1,23 +1,11 @@
-local integration_navic = function()
-  if require('nvim-navic').is_available() then
-    return require('nvim-navic').get_location()
-  end
-end
-
 require('lualine').setup({
   options = {
     theme = 'catppuccin-mocha',
   },
   sections = {
-    lualine_c = {
-      {
-        integration_navic,
-        cond = function()
-          return require('nvim-navic').is_available()
-        end,
-      },
-    },
-    lualine_x = {},
+    lualine_a = { 'filename ' },
+    lualine_b = { 'branch', 'diff', 'diagnostics' },
+    lualine_y = {},
   },
   extensions = {
     'aerial',
