@@ -55,7 +55,7 @@ require('plugin.blink')
 require('plugin.navic')
 require('plugin.conform')
 require('plugin.noice')
-require('im_select').setup({})
+require('plugin.imselect')
 require('flash').setup({})
 require('notify').setup({
   stages = 'no_animation',
