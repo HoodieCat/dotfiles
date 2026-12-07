@@ -5,7 +5,7 @@ local function opts()
     }
   end
   return {
-    default_command = { '/mnt/d/im-select/im-select.exe' },
+    default_command = '/mnt/d/im-select/im-select.exe',
     default_method_selected = '1033',
   }
 end

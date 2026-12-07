@@ -1,11 +1,11 @@
+{{ if eq  .chezmoi.os  "windows" }}
 from pathlib import Path
 import os
 
 source = Path(r"{{- .chezmoi.sourceDir -}}") / "dot_config" / "nvim"
-{{ if eq  .chezmoi.os  "windows" }}
 target = Path(r"{{- .chezmoi.homeDir -}}") / "AppData" / "Local" / "nvim"
-{{ end }}
 
 if not target.exists():
 	os.makedirs( target , exist_ok = True )
 	os.symlink(source, target, target_is_directory = True )
+{{ end }}
