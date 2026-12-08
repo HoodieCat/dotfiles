@@ -21,7 +21,7 @@ aucmd('BufReadPost', {
 })
 
 aucmd('FileType', {
-  pattern = { 'help', 'aerial', 'pager', 'toggleterm' },
+  pattern = { 'help', 'aerial', 'pager', 'toggleterm', 'leetcode.nvim', 'mason' },
   callback = function(args)
     vim.b[args.buf].miniindentscope_disable = true
   end,
@@ -82,5 +82,15 @@ aucmd('BufWritePre', {
     if pcall(require, 'conform') then
       require('conform').format({ bufnr = args.buf })
     end
+  end,
+})
+aucmd('FileType', {
+  pattern = 'leetcode.nvim',
+  callback = function(_)
+    vim.keymap.set('n', '<leader>lr', '<cmd>Leet run<cr>', { desc = 'LeetCode: Run testcases' })
+    vim.keymap.set('n', '<leader>ls', '<cmd>Leet submit<cr>', { desc = 'LeetCode: Submit solution' })
+    vim.keymap.set('n', '<leader>lc', '<cmd>Leet console<cr>', { desc = 'LeetCode: Toggle console' })
+    vim.keymap.set('n', '<leader>ld', '<cmd>Leet desc<cr>', { desc = 'LeetCode: Toggle description' })
+    vim.keymap.set('n', '<leader>ll', '<cmd>Leet list<cr>', { desc = 'LeetCode: Problem list' })
   end,
 })

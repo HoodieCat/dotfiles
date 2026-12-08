@@ -9,6 +9,7 @@ require('catppuccin').setup({
     blink_cmp = {
       style = 'bordered',
     },
+    mason = true,
   },
 })
 vim.cmd.colorscheme('catppuccin-mocha')

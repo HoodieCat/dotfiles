@@ -130,3 +130,10 @@ map('n', '<leader>e', function()
   vim.cmd('Oil')
 end, { desc = 'Oil split open' })
 map('n', '_', '<cmd>Oil<CR>', { desc = 'Oil buffer' })
+
+--leetcode
+vim.keymap.set('n', '<leader>lr', '<cmd>Leet run<cr>', { desc = 'LeetCode: Run testcases' })
+vim.keymap.set('n', '<leader>ls', '<cmd>Leet submit<cr>', { desc = 'LeetCode: Submit solution' })
+vim.keymap.set('n', '<leader>lc', '<cmd>Leet console<cr>', { desc = 'LeetCode: Toggle console' })
+vim.keymap.set('n', '<leader>ld', '<cmd>Leet desc<cr>', { desc = 'LeetCode: Toggle description' })
+vim.keymap.set('n', '<leader>ll', '<cmd>Leet list<cr>', { desc = 'LeetCode: Problem list' })

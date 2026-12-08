@@ -4,6 +4,7 @@ end
 vim.pack.add({
   { src = gh('tpope/vim-surround') },
   { src = gh('tpope/vim-repeat') },
+  { src = gh('nvim-lua/plenary.nvim') },
   { src = gh('akinsho/toggleterm.nvim'), name = 'toggleterm' },
   { src = gh('stevearc/aerial.nvim'), name = 'aerial' },
   { src = gh('nvim-mini/mini.nvim'), name = 'mini' },
@@ -29,6 +30,8 @@ vim.pack.add({
   { src = gh('folke/noice.nvim') },
   { src = gh('rcarriga/nvim-notify') },
   { src = gh('keaising/im-select.nvim') },
+  { src = gh('MeanderingProgrammer/render-markdown.nvim') },
+  { src = gh('kawre/leetcode.nvim') },
 })
 
 vim.system({ 'git', 'symbolic-ref', '-q', 'HEAD' }, { text = true }, function(out)
@@ -62,3 +65,4 @@ require('notify').setup({
 })
 require('plugin/toggleterm')
 require('plugin/markdownrender')
+require('plugin/leetcode')
