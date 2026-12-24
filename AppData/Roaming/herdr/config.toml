@@ -1,0 +1,13 @@
+onboarding = false
+
+[keys]
+# Match the tmux bindings in .chezmoitemplates/tmux.conf:
+#   prefix C-b
+#   <prefix>v = vertical split (side by side)
+#   <prefix>s = horizontal split (stacked)
+prefix = "ctrl+b"
+split_vertical = "prefix+v"
+split_horizontal = "prefix+s"
+
+# Default settings binding was prefix+s; move it so split_horizontal can use it.
+settings = "prefix+shift+s"

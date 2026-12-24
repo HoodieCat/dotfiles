@@ -102,9 +102,9 @@ end, { desc = 'Toggle flash search' })
 
 --conform
 map({ 'n', 'v' }, '<leader>f', function()
-  require('conform').format()({ async = true })
+  require('conform').format({ async = true })
 end, { desc = 'style conform' })
-map('n', '<leader>ci', '<cmd>ComformInfo<CR>', { desc = 'conform error information' })
+map('n', '<leader>ci', '<cmd>ConformInfo<CR>', { desc = 'conform error information' })
 
 --lsp-related
 map('n', '<C-u>', function()
