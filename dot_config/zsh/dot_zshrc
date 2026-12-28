@@ -6,6 +6,8 @@ fi
 export XDG_CACHE_HOME="$HOME/.cache"
 export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_STATE_HOME="$HOME/.local/state"
+# Strip slow Windows /mnt/* paths if WSL appended them (prevents lag on command lookup / syntax highlighting)
+path=(${path:#/mnt/*})
 export PATH="$HOME/.local/bin:$PATH"
 export EDITOR="nvim"
 #=========
@@ -30,7 +32,7 @@ source "$ZDOTDIR/alias.zsh"
 source "$ZDOTDIR/yazi.zsh"
 #
 
-# source  /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source  /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source ~/powerlevel10k/powerlevel10k.zsh-theme
 # zsh_history_suggestion
