@@ -285,18 +285,18 @@ lazy_cmd('RenderMarkdown', function()
   M.ensure_markdown(vim.api.nvim_get_current_buf())
 end)
 
--- Handle `nvim <directory>` (oil.nvim) and `nvim leetcode.nvim`
+-- Load leetcode.nvim eagerly ONLY when launched as `nvim leetcode.nvim`, so its own VimEnter autocmd runs.
+if vim.fn.argc(-1) == 1 and vim.fn.argv(0, -1) == 'leetcode.nvim' then
+  M.ensure_leetcode()
+end
+
+-- Handle `nvim <directory>` (oil.nvim)
 vim.api.nvim_create_autocmd('VimEnter', {
   group = lazy_group,
   once = true,
   callback = function()
     local arg = vim.fn.argv(0)
-    if type(arg) ~= 'string' or arg == '' then
-      return
-    end
-    if arg == 'leetcode.nvim' then
-      M.ensure_leetcode()
-    elseif vim.fn.isdirectory(arg) == 1 then
+    if type(arg) == 'string' and arg ~= '' and vim.fn.isdirectory(arg) == 1 then
       M.ensure_oil()
       vim.cmd('Oil ' .. vim.fn.fnameescape(arg))
     end
