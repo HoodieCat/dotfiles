@@ -1,6 +1,6 @@
 require('catppuccin').setup({
+  flavour = 'mocha',
   integrations = {
-    flavour = 'mocha',
     aerial = true,
     navic = {
       enabled = true,

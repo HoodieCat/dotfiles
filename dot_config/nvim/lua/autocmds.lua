@@ -4,18 +4,21 @@ local aucmd = vim.api.nvim_create_autocmd
 aucmd('TextYankPost', {
   group = vim.api.nvim_create_augroup('highlightYanked', { clear = true }),
   callback = function()
-    vim.hl.on_yank({ timeout = 300 })
+    vim.hl.hl_op({ higroup = 'Visual', timeout = 300 })
   end,
 })
 
 aucmd('BufReadPost', {
-  desc = 'Set cursor to wherer it left last time',
+  desc = 'Set cursor to where it left last time',
   pattern = '*',
-  callback = function()
-    local last_leave = vim.api.nvim_buf_get_mark(0, '"')
-    if last_leave[1] ~= 0 and last_leave[1] <= vim.api.nvim_buf_line_count(0) then
-      vim.api.nvim_win_set_cursor(0, { last_leave[1], last_leave[2] })
-      -- vim.cmd('normal!' .. position ..'G')
+  callback = function(args)
+    local exclude = { 'gitcommit', 'gitrebase' }
+    if vim.tbl_contains(exclude, vim.bo[args.buf].filetype) then
+      return
+    end
+    local last_leave = vim.api.nvim_buf_get_mark(args.buf, '"')
+    if last_leave[1] > 0 and last_leave[1] <= vim.api.nvim_buf_line_count(args.buf) then
+      pcall(vim.api.nvim_win_set_cursor, 0, { last_leave[1], last_leave[2] })
     end
   end,
 })
@@ -48,7 +51,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(ev)
     local map = function(lhs, rhs, desc, mode)
       mode = mode or 'n'
-      vim.keymap.set(mode, lhs, rhs, { desc = 'lsp:' .. desc })
+      vim.keymap.set(mode, lhs, rhs, { buffer = ev.buf, desc = 'lsp:' .. desc })
     end
     map('gca', vim.lsp.buf.code_action, 'Go Code Action')
     map('gcd', vim.lsp.buf.declaration, 'Go Code Declaration')
@@ -79,18 +82,7 @@ vim.api.nvim_create_autocmd('LspDetach', {
 aucmd('BufWritePre', {
   pattern = '*',
   callback = function(args)
-    if pcall(require, 'conform') then
-      require('conform').format({ bufnr = args.buf })
-    end
-  end,
-})
-aucmd('FileType', {
-  pattern = 'leetcode.nvim',
-  callback = function(_)
-    vim.keymap.set('n', '<leader>lr', '<cmd>Leet run<cr>', { desc = 'LeetCode: Run testcases' })
-    vim.keymap.set('n', '<leader>ls', '<cmd>Leet submit<cr>', { desc = 'LeetCode: Submit solution' })
-    vim.keymap.set('n', '<leader>lc', '<cmd>Leet console<cr>', { desc = 'LeetCode: Toggle console' })
-    vim.keymap.set('n', '<leader>ld', '<cmd>Leet desc<cr>', { desc = 'LeetCode: Toggle description' })
-    vim.keymap.set('n', '<leader>ll', '<cmd>Leet list<cr>', { desc = 'LeetCode: Problem list' })
+    require('pack').ensure_conform()
+    require('conform').format({ bufnr = args.buf })
   end,
 })

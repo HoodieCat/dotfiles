@@ -6,7 +6,6 @@ if ok then
       auto_attach = true,
       preference = {
         'lua_ls',
-        'stylua',
       },
     },
   })

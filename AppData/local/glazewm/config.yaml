@@ -13,24 +13,24 @@ general:
 
 gaps:
   scale_with_dpi: true
-  inner_gap: '5px'
+  inner_gap: '4px'
   outer_gap:
-    top: '5px'
-    right: '0px'
-    bottom: '0px'
-    left: '0px'
+    top: '4px'
+    right: '2px'
+    bottom: '2px'
+    left: '4px'
 
 window_effects:
   focused_window:
     border:
       enabled: true
-      color: '#ff4500'
+      color: '#8bdcff'
     hide_title_bar:
-      enabled: true
+      enabled: false
 
     corner_style:
-      enabled: false
-      style: 'square'
+      enabled: true
+      style: 'rounded'
 
     transparency:
       enabled: false
@@ -39,15 +39,15 @@ window_effects:
   other_windows:
     border:
       enabled: true
-      color: '#0000ff'
+      color: '#a1a1a1'
     hide_title_bar:
-      enabled: true
-    corner_style:
       enabled: false
+    corner_style:
+      enabled: true
       style: 'rounded'
     transparency:
-      enabled: false
-      opacity: '95%'
+      enabled: true
+      opacity: '85%'
 
 window_behavior:
   initial_state: 'tiling'
@@ -75,10 +75,10 @@ workspaces:
     display_name: "[Edit]"
 
   - name: '5'
-    display_name: "[Folder]"
+    display_name: "[System]"
 
   - name: '6'
-    display_name: "[Time]"
+    display_name: "[Muisc]"
 
   - name: '7'
     display_name: "[Game]"
@@ -102,7 +102,6 @@ window_rules:
       - window_process: { equals: 'Lively' }
         window_class: { regex: 'HwndWrapper' }
       - window_class: { regex: "#32770" }
-      - window_process: { equals: 'uTools'}
 
   - commands: ['toggle-floating --centered']
     match:
@@ -133,6 +132,8 @@ window_rules:
   - commands: ['move --workspace 5', 'focus --workspace 5']
     match:
       - window_process: { equals: 'explorer'}
+      - window_process: { equals: 'ApplicationFrameHost'}
+        window_title: { regex: '设置|Setttings'}
 
   - commands: ['move --workspace 4', 'focus --workspace 4']
     match:
@@ -160,6 +161,8 @@ window_rules:
 
   - commands: ['move --workspace 8']
     match:
+      - window_process: { equals: 'Gemini'}
+      - window_process: { equals: 'Antigravity'}
       - window_process: { equals: 'ChatGPT' }
       - window_title: { equals: 'Google AI Studio'}
 

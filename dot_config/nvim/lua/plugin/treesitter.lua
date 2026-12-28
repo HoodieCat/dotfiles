@@ -17,7 +17,13 @@ local parsers = {
   'yaml',
 }
 --attach indent/fold method when ts parse detected
-require('nvim-treesitter').install(parsers)
+local installed = require('nvim-treesitter').get_installed('parsers')
+local missing = vim.tbl_filter(function(p)
+  return not vim.tbl_contains(installed, p)
+end, parsers)
+if #missing > 0 then
+  require('nvim-treesitter').install(missing)
+end
 local function ts_attach(bufnr, lang)
   if not vim.api.nvim_buf_is_valid(bufnr) then
     return
@@ -28,9 +34,11 @@ local function ts_attach(bufnr, lang)
   vim.treesitter.start(bufnr, lang)
   if vim.treesitter.query.get(lang, 'folds') then
     local win = vim.fn.bufwinid(bufnr)
-    vim.wo[win].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-    vim.wo[win].foldmethod = 'expr'
-    vim.wo[win].foldlevel = 99
+    if win ~= -1 then
+      vim.wo[win].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+      vim.wo[win].foldmethod = 'expr'
+      vim.wo[win].foldlevel = 99
+    end
   end
   if vim.treesitter.query.get(lang, 'indents') then
     vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
@@ -39,11 +47,11 @@ end
 
 local available_parsers = require('nvim-treesitter').get_available()
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = parsers,
+  pattern = '*',
   callback = function(args)
     local buf, filetype = args.buf, args.match
     local language = vim.treesitter.language.get_lang(filetype)
-    if not language then
+    if not language or not vim.tbl_contains(parsers, language) then
       return
     end
     local installed_parsers = require('nvim-treesitter').get_installed('parsers')

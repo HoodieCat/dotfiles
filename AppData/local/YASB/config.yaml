@@ -238,14 +238,19 @@ widgets:
   Razer_battery:
     type: "yasb.custom.CustomWidget"
     options:
-      label: "{data}"
-      label_alt: "{data}"
+      label: "<font color='{data[color]}'>{data[icon]}{data[text]}</font>"
+      label_alt: "<font color='{data[color]}'>{data[icon]} {data[text]} ({data[source]})</font>"
+      label_placeholder: "--"
+      tooltip: true
+      tooltip_label: "Razer Viper Ultimate\nBattery: {data[text]}\nStatus: {data[status]}\nSource: {data[source]}"
       class_name: "razer_battery_widget"
       exec_options:
-        run_cmd: "powershell ~/razer_battery.ps1"
-        run_interval: 60000
-        return_format: "string"
+        run_cmd: "C:/Users/lijie/razer_widget/razer_battery.exe"
+        run_interval: 10000
+        return_format: "json"
         hide_empty: false
+      callbacks:
+        on_left: "toggle_label"
 
   systray:
     type: "yasb.systray.SystrayWidget"
@@ -261,7 +266,7 @@ widgets:
       show_volume: false
       show_network: false
       use_hook: true
-      hide_icons: [ everything, yasb, RazerAppEngine, glazewm, uTools, PowerToys, microsoft-rewards-desktop, DefenderSessionHelper]
+      hide_icons: [ everything, yasb, RazerAppEngine, glazewm, PowerToys, microsoft-rewards-desktop, DefenderSessionHelper]
       tooltip: true
 
   language:
@@ -290,6 +295,22 @@ widgets:
         left: 2
         bottom: 0
         right: 2
+
+  language_fast:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: "<font color='{data[color]}'>{data[code]}</font>"
+      label_alt: "<font color='{data[color]}'>{data[name]}</font>"
+      label_placeholder: "--"
+      class_name: "language_fast_widget"
+      exec_options:
+        run_cmd: "python C:/Users/lijie/language_indicator.py"
+        run_interval: 250
+        return_format: "json"
+        hide_empty: false
+      callbacks:
+        on_left: "toggle_label"
+        on_right: "exec cmd.exe /c start ms-settings:regionlanguage"
 
   battery:
     type: "yasb.battery.BatteryWidget"
@@ -322,36 +343,81 @@ widgets:
         radius: 3
         offset: [ 1, 1 ]
 
-  traffic:
-    type: "yasb.traffic.TrafficWidget"
-    options:
-      label: "\ueab4{download_speed}|\ueab7{upload_speed}"
-      label_alt: "Download {download_speed} | Upload {upload_speed}"
-      update_interval: 3000
-      hide_decimal: true
-      speed_unit: "bytes"
-      menu:
-        blur: true
-        round_corners: true
-        round_corners_type: "normal"
-        border_color: "system"
-        alignment: "left"
-        direction: "down"
-        offset_top: 6
-        offset_left: 0
-      callbacks:
-        on_left: "toggle_menu"
-        on_right: "toggle_label"
-
   systeminfo-grouper:
     type: "yasb.grouper.GrouperWidget"
     options:
       class_name: "systeminfo-grouper"
       widgets: [
-        "traffic",
-        "language",
+        "language_fast",
         "Razer_battery",
         "battery",
         "volume",
+        "bluetooth",
       ]
 
+  bluetooth:
+    type: "yasb.bluetooth.BluetoothWidget"
+
+    options:
+      label: "<span>{icon}</span>"
+      label_alt: "<span>{icon}</span>"
+      class_name: ""
+      label_no_device: "No devices connected"
+      label_device_separator: ", "
+      max_length: null
+      max_length_ellipsis: "..."
+      tooltip: true
+      icons:
+        bluetooth_off: "\uf294"
+        bluetooth_connected: "\uf293"
+      device_aliases: []
+      keybindings: []
+      callbacks:
+        on_left: "toggle_menu"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"
+      menu_config:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "System"
+        alignment: "right"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+        labels:
+          title: "Bluetooth"
+          your_devices: "Your devices"
+          new_devices: "New devices"
+          not_connected: "Not connected"
+          connected: "Connected"
+          more_settings: "More Bluetooth settings"
+          connect: "Connect"
+          disconnect: "Disconnect"
+          connecting: "Connecting"
+          disconnecting: "Disconnecting"
+          pair: "Pair"
+          manage: "Manage"
+          power_on: "On"
+          power_off: "Off"
+        device_icons:
+          headphones: "\ue7f6"
+          headset: "\ue95b"
+          speaker: "\ue7f5"
+          phone: "\ue8ea"
+          tablet: "\ue70a"
+          laptop: "\ue7f8"
+          computer: "\ue950"
+          keyboard: "\ue765"
+          mouse: "\ue962"
+          controller: "\ue7fc"
+          watch: "\ue918"
+          camera: "\ue722"
+          generic: "\ue702"
+          battery:
+            empty: "\ueba0"
+            low: "\ueba2"
+            medium: "\ueba5"
+            high: "\ueba8"
+            full: "\uebaa"
+          scan: "\ue72c"
