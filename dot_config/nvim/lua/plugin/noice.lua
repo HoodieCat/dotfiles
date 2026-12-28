@@ -1,9 +1,15 @@
 require('noice').setup({
   lsp = {
+    override = {
+      ['vim.lsp.util.convert_input_to_markdown_lines'] = true,
+      ['vim.lsp.util.stylize_markdown'] = true,
+    },
     signature = {
       enabled = true,
       auto_open = {
-        enabled = false,
+        enabled = true,
+        trigger = true,
+        throttle = 50,
       },
     },
   },
