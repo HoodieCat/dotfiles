@@ -195,9 +195,11 @@ local function prompt_rename_workspace(window, pane)
 end
 
 function M.apply_to_config(config)
-  -- On Windows, start directly in the in-process `local` domain (no mux server).
+  -- On Windows, start directly in the in-process `local` domain (no mux server)
+  -- and disable WezTerm's Unix SSH_AUTH_SOCK proxy so native Windows ssh-agent works.
   if is_windows then
     config.default_domain = LOCAL_DOMAIN
+    config.mux_enable_ssh_agent = false
   end
 
   -- Keep the persistent `unix` mux domain available, but never auto-connect on startup.

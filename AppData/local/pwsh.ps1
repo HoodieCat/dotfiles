@@ -19,6 +19,9 @@ if(Test-Path alias:pwd) {Remove-Item alias:pwd}
 function pwd {
 	$(Get-Location).Path
 }
+# Ensure Windows OpenSSH agent pipe is used instead of WezTerm's Unix socket
+Remove-Item Env:SSH_AUTH_SOCK -ErrorAction SilentlyContinue
+
 $env:FZF_DEFAULT_OPTS = "--bind 'ctrl-h:backward-delete-char'"
 # yazi
 function y {
