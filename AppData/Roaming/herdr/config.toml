@@ -1,10 +1,14 @@
 onboarding = false
 
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+[ui]
+host_cursor = "native"
+window_title = ""
+
 [keys]
-# Match the tmux bindings in .chezmoitemplates/tmux.conf:
-#   prefix C-b
-#   <prefix>v = vertical split (side by side)
-#   <prefix>s = horizontal split (stacked)
 prefix = "ctrl+b"
 split_vertical = "prefix+v"
 split_horizontal = "prefix+s"

@@ -10,7 +10,6 @@ Set-PSReadLineKeyHandler -Key 'Ctrl+q' -Function TabCompleteNext
 oh-my-posh init pwsh --config "~/AppData/Local/mytheme.omp.json"| Invoke-Expression
 
 #alias
-Set-Alias lg lazygit
 Set-Alias vi nvim
 Set-Alias omp oh-my-posh
 function ll { eza -a }
