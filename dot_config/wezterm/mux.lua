@@ -9,9 +9,7 @@ local is_windows = wezterm.target_triple:find('windows') ~= nil
 local LOCAL_DOMAIN = 'local'
 local UNIX_DOMAIN = 'unix'
 local UNIX_DEFAULT_WORKSPACE = 'unix'
-local WSL_MUX_DOMAIN = 'wsl:archlinux'
-local WSL_DEFAULT_WORKSPACE = 'wsl'
-local MUX_SERVER = is_windows and (wezterm.executable_dir .. '/wezterm-mux-server.exe') or '/usr/bin/wezterm-mux-server'
+local MUX_SERVER = is_windows and (wezterm.executable_dir .. '/wezterm-mux-server.exe') or 'wezterm-mux-server'
 
 local function find_workspace_in_domain(domain_name)
   for _, win in ipairs(mux.all_windows()) do
@@ -23,10 +21,10 @@ local function find_workspace_in_domain(domain_name)
   return nil
 end
 
-local function attach_or_start_domain(window, pane, domain_name, default_workspace, target_workspace)
-  local domain = mux.get_domain(domain_name)
+local function attach_or_start_unix(window, pane, target_workspace)
+  local domain = mux.get_domain(UNIX_DOMAIN)
   if not domain then
-    wezterm.log_error('Domain not configured: ' .. domain_name)
+    wezterm.log_error('Unix domain not configured: ' .. UNIX_DOMAIN)
     return
   end
 
@@ -38,7 +36,7 @@ local function attach_or_start_domain(window, pane, domain_name, default_workspa
     window:perform_action(
       act.SwitchToWorkspace({
         name = target_workspace,
-        spawn = { domain = { DomainName = domain_name } },
+        spawn = { domain = { DomainName = UNIX_DOMAIN } },
       }),
       pane
     )
@@ -46,7 +44,7 @@ local function attach_or_start_domain(window, pane, domain_name, default_workspa
   end
 
   if domain:has_any_panes() then
-    local existing_ws = find_workspace_in_domain(domain_name)
+    local existing_ws = find_workspace_in_domain(UNIX_DOMAIN)
     if existing_ws then
       window:perform_action(act.SwitchToWorkspace({ name = existing_ws }), pane)
       return
@@ -55,15 +53,11 @@ local function attach_or_start_domain(window, pane, domain_name, default_workspa
 
   window:perform_action(
     act.SwitchToWorkspace({
-      name = default_workspace,
-      spawn = { domain = { DomainName = domain_name } },
+      name = UNIX_DEFAULT_WORKSPACE,
+      spawn = { domain = { DomainName = UNIX_DOMAIN } },
     }),
     pane
   )
-end
-
-local function attach_or_start_unix(window, pane, target_workspace)
-  attach_or_start_domain(window, pane, UNIX_DOMAIN, UNIX_DEFAULT_WORKSPACE, target_workspace)
 end
 
 local function detach_current_or_unix(window, pane)
@@ -100,8 +94,7 @@ local function show_workspace_switcher(window, pane)
       table.sort(domains)
     end
     local domain_tag = #domains > 0 and table.concat(domains, ',') or LOCAL_DOMAIN
-    local is_mux_tag = domain_tag:find(UNIX_DOMAIN, 1, true) or domain_tag:find(WSL_MUX_DOMAIN, 1, true)
-    local color = is_mux_tag and 'Fuchsia' or 'Blue'
+    local color = domain_tag:find(UNIX_DOMAIN, 1, true) and 'Fuchsia' or 'Blue'
     local suffix = ws == active_ws and ' (current)' or ''
 
     table.insert(choices, {
@@ -113,19 +106,6 @@ local function show_workspace_switcher(window, pane)
         { Text = ws },
         { Foreground = { AnsiColor = 'Grey' } },
         { Text = suffix },
-      }),
-    })
-  end
-
-  local wsl_domain = mux.get_domain(WSL_MUX_DOMAIN)
-  if wsl_domain and wsl_domain:state() ~= 'Attached' then
-    table.insert(choices, {
-      id = '__attach_wsl__',
-      label = wezterm.format({
-        { Foreground = { AnsiColor = 'Fuchsia' } },
-        { Text = '[' .. WSL_MUX_DOMAIN .. '] ' },
-        { Foreground = { AnsiColor = 'Yellow' } },
-        { Text = 'Start / Attach WSL mux server' },
       }),
     })
   end
@@ -145,16 +125,14 @@ local function show_workspace_switcher(window, pane)
 
   window:perform_action(
     act.InputSelector({
-      title = 'Workspaces (local / wsl / unix)',
+      title = 'Workspaces (local / unix)',
       fuzzy = true,
       choices = choices,
       action = wezterm.action_callback(function(win, p, id)
         if not id then
           return
         end
-        if id == '__attach_wsl__' then
-          attach_or_start_domain(win, p, WSL_MUX_DOMAIN, WSL_DEFAULT_WORKSPACE)
-        elseif id == '__attach_unix__' then
+        if id == '__attach_unix__' then
           attach_or_start_unix(win, p)
         else
           win:perform_action(act.SwitchToWorkspace({ name = id }), p)
@@ -182,8 +160,6 @@ local function prompt_new_workspace(domain_name)
           end
           if target_domain == UNIX_DOMAIN then
             attach_or_start_unix(win, p, line)
-          elseif target_domain == WSL_MUX_DOMAIN then
-            attach_or_start_domain(win, p, WSL_MUX_DOMAIN, WSL_DEFAULT_WORKSPACE, line)
           else
             win:perform_action(
               act.SwitchToWorkspace({
@@ -227,20 +203,19 @@ function M.apply_to_config(config)
   end
 
   -- Keep the persistent `unix` mux domain available, but never auto-connect on startup.
-  -- Use `append_list` so domains registered earlier (e.g. `wsl:archlinux` in wsl.lua) are preserved.
-  utils.append_list(config, 'unix_domains', {
+  -- Start/attach it on demand during GUI runtime (LEADER+A, LEADER+U, or workspace switcher).
+  config.unix_domains = {
     {
       name = UNIX_DOMAIN,
       connect_automatically = false,
       serve_command = { MUX_SERVER, '--daemonize' },
     },
-  })
+  }
 
   -- Show current domain and workspace on the right of the tab bar.
   wezterm.on('update-right-status', function(window, pane)
     local domain_name = pane and pane:get_domain_name() or LOCAL_DOMAIN
-    local is_mux = domain_name == UNIX_DOMAIN or domain_name == WSL_MUX_DOMAIN
-    local domain_color = is_mux and 'Fuchsia' or 'Blue'
+    local domain_color = domain_name == UNIX_DOMAIN and 'Fuchsia' or 'Blue'
     window:set_right_status(wezterm.format({
       { Foreground = { AnsiColor = domain_color } },
       { Text = ' [' .. domain_name .. '] ' },

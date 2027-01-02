@@ -2,11 +2,8 @@ local wezterm = require('wezterm')
 local config = wezterm.config_builder()
 
 require('appearance').apply_to_config(config)
-config.enable_kitty_keyboard = true
 if string.find(wezterm.target_triple, 'windows') then
   config.default_prog = { 'pwsh', '-Nologo' }
-else
-  config.default_prog = { '/bin/zsh', '-l' }
 end
 
 --keybindings
