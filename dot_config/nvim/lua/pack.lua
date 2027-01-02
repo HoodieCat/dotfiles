@@ -137,6 +137,7 @@ end
 
 function M.ensure_leetcode()
   load_group('leetcode', { 'plenary.nvim', 'nui.nvim', 'leetcode.nvim' }, function()
+    M.ensure_fzf()
     require('plugin.leetcode')
   end)
 end
